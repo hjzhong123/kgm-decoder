@@ -1,7 +1,8 @@
 CC=gcc
 CFLAGS = -Wall -Wextra -ggdb -std=c11 -O2
-OUT=KgmToMP3.exe
-te: *.c
+OUT=KgmToFlac.exe
+all: $(OUT)
+$(OUT): *.c
 	$(CC) $(CFLAGS) *.c  -o $(OUT) 
 
 clean:
