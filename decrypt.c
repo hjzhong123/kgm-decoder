@@ -3,6 +3,10 @@
 #include <stdint.h>
 #include <string.h>
 
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 // 本程序仅仅支持解密.kgm KGM格式为.flac FLAC格式音频
 // 文件头魔数 16字节 两种格式
 static const uint8_t KGM_HEADER[16] = {
@@ -135,6 +139,10 @@ static void decrypt_block(uint8_t* data, size_t size, size_t offset)
 // 主程序
 int main(int argc, char* argv[])
 {
+#ifdef _WIN32
+	SetConsoleOutputCP(CP_UTF8);
+#endif
+
 	if(argc != 3) // 参数无效
 	{
 		fprintf(stderr, "用法: %s <输入:in.kgm> <输出: out.flac>\n", argv[0]); // 直接stderr，这样没有缓冲
