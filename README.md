@@ -6,7 +6,7 @@ A lightweight C tool for decrypting KGM/VPR (Kugou Music) encrypted audio files 
 
 ```bash
 # Compile
-gcc n.c -o kgm-decoder
+gcc decrypt.c -o kgm-decoder
 
 # Run
 ./kgm-decoder input.kgm output.flac
